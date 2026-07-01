@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEBS AI Summit 2026 Agenda</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f6fa;
+      color: #1f2937;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111827, #4338ca);
+      color: white;
+      padding: 28px 18px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    header p {
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .top-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+    }
+
+    button.secondary {
+      background: white;
+      color: #111827;
+      border: 1px solid #ddd;
+    }
+
+    button.selected {
+      background: #059669;
+      color: white;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-left: 6px solid #4338ca;
+    }
+
+    .time {
+      font-weight: bold;
+      color: #4338ca;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-top: 24px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    details {
+      margin-top: 10px;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #ddd;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .nav button {
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .schedule-item {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>GEBS AI Summit 2026</h1>
+  <p><strong>From Curiosity to Capability</strong></p>
+  <p>
+    An interactive mobile agenda designed to help faculty move from basic curiosity
+    about AI toward practical, confident use of AI tools in teaching, assessment,
+    research, course design, and academic productivity.
+  </p>
+</header>
+
+<div class="container">
+
+  <div class="top-buttons">
+    <button onclick="showSection('agenda')">Full Agenda</button>
+    <button class="secondary" onclick="showSection('schedule')">My Schedule</button>
+    <button class="secondary" onclick="showSection('notes')">My Notes</button>
+    <button class="secondary" onclick="exportNotes()">Export Notes</button>
+  </div>
+
+  <section id="agenda">
+
+    <h2>Breakfast & Welcome</h2>
+
+    <div class="card">
+      <div class="time">7:30 – 8:00 AM</div>
+      <h3>Breakfast</h3>
+      <div class="meta">Location: Smyre Pre-Function Area</div>
+      <p class="description">Breakfast and informal networking before the summit begins.</p>
+      <button id="btn-breakfast" class="secondary" onclick="toggleSession('breakfast')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-breakfast" oninput="saveNote('breakfast')" placeholder="Add your notes here..."></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">8:05 – 8:10 AM</div>
+      <h3>Welcome – Dr. Danita Eatman</h3>
+      <div class="meta">Location: Smyre Lobby</div>
+      <p class="description">Opening welcome and framing of the summit's purpose within GEBS faculty development and academic innovation.</p>
+      <button id="btn-eatman" class="secondary" onclick="toggleSession('eatman')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-eatman" oninput="saveNote('eatman')" placeholder="Add your notes here..."></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">8:10 – 8:15 AM</div>
+      <h3>Welcome – Dr. Ngozi Anachebe</h3>
+      <div class="meta">Location: Smyre Pre-Function Area</div>
+      <p class="description">Welcome remarks connecting the summit to broader institutional goals around teaching, learning, and student success.</p>
+      <button id="btn-anachebe" class="secondary" onclick="toggleSession('anachebe')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-anachebe" oninput="saveNote('anachebe')" placeholder="Add your notes here..."></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">8:15 – 8:20 AM</div>
+      <h3>Welcome – Dr. Rick Kittles</h3>
+      <div class="meta">Location: Smyre Pre-Function Area</div>
+      <p class="description">Welcome remarks highlighting the role of AI in the future of research, scholarship, and biomedical science.</p>
+      <button id="btn-kittles" class="secondary" onclick="toggleSession('kittles')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-kittles" oninput="saveNote('kittles')" placeholder="Add your notes here..."></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">8:20 – 8:25 AM</div>
+      <h3>Logistics and Summit Overview – Dr. Ernest Ricks</h3>
+      <div class="meta">Location: Smyre Pre-Function Area</div>
+      <p class="description">Overview of the day's schedule, session flow, participation expectations, and intended summit outcomes.</p>
+      <button id="btn-logistics" class="secondary" onclick="toggleSession('logistics')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-logistics" oninput="saveNote('logistics')" placeholder="Add your notes here..."></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">8:30 – 9:00 AM</div>
+      <h3>Opening Keynote: From Curiosity to Capability</h3>
+      <div class="meta">Facilitator: Dr. Divad Miles<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This keynote introduces the summit theme by exploring how faculty can move from initial curiosity about AI to practical academic use.</p>
+      <button id="btn-keynote" class="secondary" onclick="toggleSession('keynote')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-keynote" oninput="saveNote('keynote')" placeholder="What is one AI capability you want to develop this year?"></textarea>
+      </details>
+    </div>
+
+    <h2>Morning Sessions</h2>
+
+    <div class="card">
+      <div class="time">9:10 – 9:50 AM</div>
+      <h3>Session 1: Lessons in ExamSoft</h3>
+      <div class="meta">Suggested Facilitator: Dr. Maxwell<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This session focuses on practical lessons for using ExamSoft to support exam delivery, assessment design, and student performance review.</p>
+      <button id="btn-examsoft" class="secondary" onclick="toggleSession('examsoft')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-examsoft" oninput="saveNote('examsoft')" placeholder="What assessment problem could ExamSoft help you solve?"></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">10:00 – 10:30 AM</div>
+      <h3>Session 2: Designing Engaging Learning Experiences with AI in an Online Environment</h3>
+      <div class="meta">Suggested Facilitator: Dr. Ernest Ricks<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This session explores how AI can help faculty design more engaging, interactive, and student-centered online learning experiences.</p>
+      <button id="btn-online" class="secondary" onclick="toggleSession('online')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-online" oninput="saveNote('online')" placeholder="Where could AI make your online course more interactive?"></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">10:40 AM – 12:10 PM</div>
+      <h3>Session 3: Re-Designing Assessments of Learning for the Age of AI</h3>
+      <div class="meta">Facilitator: Tari Tan<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This session focuses on redesigning assignments and assessments, so they remain meaningful, authentic, and effective in an era of generative AI.</p>
+      <button id="btn-assessments" class="secondary" onclick="toggleSession('assessments')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-assessments" oninput="saveNote('assessments')" placeholder="Which assignment needs to be redesigned because of AI?"></textarea>
+      </details>
+    </div>
+
+    <h2>Lunch</h2>
+
+    <div class="card">
+      <div class="time">12:15 – 1:15 PM</div>
+      <h3>Networking Lunch and Facilitated Discussions</h3>
+      <div class="meta">Location: Smyre Pre-Function Area</div>
+      <p class="description">Lunch provides time for networking, reflection, and informal discussion about how AI is already shaping academic work.</p>
+      <button id="btn-lunch" class="secondary" onclick="toggleSession('lunch')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-lunch" oninput="saveNote('lunch')" placeholder="People to connect with or ideas to revisit..."></textarea>
+      </details>
+    </div>
+
+    <h2>Afternoon Sessions</h2>
+
+    <div class="card">
+      <div class="time">1:30 – 2:30 PM</div>
+      <h3>Session 4: Supervising AI Agents in Academic Life</h3>
+      <div class="meta">Facilitators: Carlos Ponce and Tari Tan<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This session introduces AI agents and explores how faculty can supervise them as tools for teaching, research, administration, and productivity.</p>
+      <button id="btn-agents" class="secondary" onclick="toggleSession('agents')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-agents" oninput="saveNote('agents')" placeholder="What task do you wish an AI agent could help with every week?"></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">2:40 – 4:10 PM</div>
+      <h3>Session 5: AI Agents Workshop: Building Your Academic AI Team</h3>
+      <div class="meta">Facilitators: Carlos Ponce and Tari Tan<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">This workshop helps participants engage in discussions about the possible use of AI agents in student workflow at MSM.</p>
+      <button id="btn-workshop" class="secondary" onclick="toggleSession('workshop')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-workshop" oninput="saveNote('workshop')" placeholder="What would be on your academic AI team?"></textarea>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="time">4:10 – 4:30 PM</div>
+      <h3>Closing Reflections and Next Steps</h3>
+      <div class="meta">Facilitators: Dr. Ernest Ricks and Dr. Danita Eatman<br>Location: H101 - 103 (Opened)</div>
+      <p class="description">The closing session gives participants time to reflect on key takeaways, identify next steps, and consider how GEBS can continue supporting AI adoption. Attendees will also be directed to the GEBS Retreat Survey.</p>
+      <button id="btn-closing" class="secondary" onclick="toggleSession('closing')">Add to My Schedule</button>
+      <details>
+        <summary>Take Notes</summary>
+        <textarea id="note-closing" oninput="saveNote('closing')" placeholder="My top takeaway from today is..."></textarea>
+      </details>
+    </div>
+
+  </section>
+
+  <section id="schedule" class="hidden">
+    <h2>My Customized Schedule</h2>
+    <div class="card" id="schedule-list">
+      No sessions selected yet.
+    </div>
+  </section>
+
+  <section id="notes" class="hidden">
+    <h2>My Summit Notes</h2>
+
+    <div class="card">
+      <h3>My Summit Goal</h3>
+      <textarea id="note-goal" oninput="saveNote('goal')" placeholder="By the end of today, I want to be able to..."></textarea>
+    </div>
+
+    <div class="card">
+      <h3>My AI Toolkit</h3>
+      <textarea id="note-toolkit" oninput="saveNote('toolkit')" placeholder="Tool 1:&#10;Tool 2:&#10;Tool 3:"></textarea>
+    </div>
+
+    <div class="card">
+      <h3>Action Items</h3>
+      <textarea id="note-actions" oninput="saveNote('actions')" placeholder="1.&#10;2.&#10;3."></textarea>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button onclick="showSection('agenda')">Agenda</button>
+  <button onclick="showSection('schedule')">My Schedule</button>
+  <button onclick="showSection('notes')">Notes</button>
+</div>
+
+<script>
+  const sessions = {
+    breakfast: ["7:30 – 8:00 AM", "Breakfast", "Smyre Pre-Function Area"],
+    eatman: ["8:05 – 8:10 AM", "Welcome – Dr. Danita Eatman", "Smyre Lobby"],
+    anachebe: ["8:10 – 8:15 AM", "Welcome – Dr. Ngozi Anachebe", "Smyre Pre-Function Area"],
+    kittles: ["8:15 – 8:20 AM", "Welcome – Dr. Rick Kittles", "Smyre Pre-Function Area"],
+    logistics: ["8:20 – 8:25 AM", "Logistics and Summit Overview – Dr. Ernest Ricks", "Smyre Pre-Function Area"],
+    keynote: ["8:30 – 9:00 AM", "Opening Keynote: From Curiosity to Capability", "H101 - 103 (Opened)"],
+    examsoft: ["9:10 – 9:50 AM", "Session 1: Lessons in ExamSoft", "H101 - 103 (Opened)"],
+    online: ["10:00 – 10:30 AM", "Session 2: Designing Engaging Learning Experiences with AI in an Online Environment", "H101 - 103 (Opened)"],
+    assessments: ["10:40 AM – 12:10 PM", "Session 3: Re-Designing Assessments of Learning for the Age of AI", "H101 - 103 (Opened)"],
+    lunch: ["12:15 – 1:15 PM", "Networking Lunch and Facilitated Discussions", "Smyre Pre-Function Area"],
+    agents: ["1:30 – 2:30 PM", "Session 4: Supervising AI Agents in Academic Life", "H101 - 103 (Opened)"],
+    workshop: ["2:40 – 4:10 PM", "Session 5: AI Agents Workshop: Building Your Academic AI Team", "H101 - 103 (Opened)"],
+    closing: ["4:10 – 4:30 PM", "Closing Reflections and Next Steps", "H101 - 103 (Opened)"]
+  };
+
+  let selected = JSON.parse(localStorage.getItem("gebs_selected") || "[]");
+
+  function showSection(id) {
+    document.getElementById("agenda").classList.add("hidden");
+    document.getElementById("schedule").classList.add("hidden");
+    document.getElementById("notes").classList.add("hidden");
+
+    document.getElementById(id).classList.remove("hidden");
+
+    if (id === "schedule") {
+      renderSchedule();
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  function toggleSession(id) {
+    if (selected.includes(id)) {
+      selected = selected.filter(item => item !== id);
+    } else {
+      selected.push(id);
+    }
+
+    localStorage.setItem("gebs_selected", JSON.stringify(selected));
+    updateButtons();
+    renderSchedule();
+  }
+
+  function updateButtons() {
+    Object.keys(sessions).forEach(id => {
+      const button = document.getElementById("btn-" + id);
+      if (!button) return;
+
+      if (selected.includes(id)) {
+        button.textContent = "Added ✓";
+        button.classList.add("selected");
+        button.classList.remove("secondary");
+      } else {
+        button.textContent = "Add to My Schedule";
+        button.classList.remove("selected");
+        button.classList.add("secondary");
+      }
+    });
+  }
+
+  function renderSchedule() {
+    const list = document.getElementById("schedule-list");
+
+    if (selected.length === 0) {
+      list.innerHTML = "No sessions selected yet.";
+      return;
+    }
+
+    list.innerHTML = selected.map(id => {
+      const item = sessions[id];
+      return `
+        <div class="schedule-item">
+          <strong>${item[0]}</strong><br>
+          ${item[1]}<br>
+          <span style="color:#6b7280;">Location: ${item[2]}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function saveNote(id) {
+    const note = document.getElementById("note-" + id).value;
+    localStorage.setItem("gebs_note_" + id, note);
+  }
+
+  function loadNotes() {
+    const allNoteIds = [
+      "breakfast", "eatman", "anachebe", "kittles", "logistics", "keynote",
+      "examsoft", "online", "assessments", "lunch", "agents", "workshop",
+      "closing", "goal", "toolkit", "actions"
+    ];
+
+    allNoteIds.forEach(id => {
+      const saved = localStorage.getItem("gebs_note_" + id);
+      const box = document.getElementById("note-" + id);
+      if (saved && box) {
+        box.value = saved;
+      }
+    });
+  }
+
+  function exportNotes() {
+    let text = "GEBS AI Summit 2026 Notes\\n\\n";
+
+    text += "MY CUSTOMIZED SCHEDULE\\n";
+    selected.forEach(id => {
+      const item = sessions[id];
+      text += "- " + item[0] + " | " + item[1] + " | " + item[2] + "\\n";
+    });
+
+    text += "\\nNOTES\\n";
+
+    Object.keys(sessions).forEach(id => {
+      const note = localStorage.getItem("gebs_note_" + id);
+      if (note) {
+        text += "\\n" + sessions[id][1] + "\\n" + note + "\\n";
+      }
+    });
+
+    ["goal", "toolkit", "actions"].forEach(id => {
+      const note = localStorage.getItem("gebs_note_" + id);
+      if (note) {
+        text += "\\n" + id.toUpperCase() + "\\n" + note + "\\n";
+      }
+    });
+
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "GEBS-AI-Summit-2026-Notes.txt";
+    link.click();
+  }
+
+  loadNotes();
+  updateButtons();
+</script>
+
+</body>
+</html>
